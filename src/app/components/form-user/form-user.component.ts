@@ -14,44 +14,34 @@ import { RolService } from '../../services/rol.service';
 export class FormUserComponent {
 
   private usuariosServicio = inject(UsuariosService);
-  private rolServicio = inject(RolService);
 
-  roles: any[] = [];
-
-  cedula: string = '';
   nombre: string = '';
-  apellido: string = '';
-  direccion: string = '';
-  telefono: string = '';
   email: string = '';
   password: string = '';
   rol: string = '';
 
-  ngOnInit() {
-    this.rolServicio.getRoles().subscribe(data => {
-      console.log('Roles recibidos:', data);
-      this.roles = data.map((r: any) => ({
-        id: r.id,
-        nombre: r.nombre
-      }));
-    });
-  }
+  // ngOnInit() {
+  //   this.rolServicio.getRoles().subscribe(data => {
+  //     console.log('Roles recibidos:', data);
+  //     this.roles = data.map((r: any) => ({
+  //       id: r.id,
+  //       nombre: r.nombre
+  //     }));
+  //   });
+  // }
 
+guardar = (formulario: any) => {
+  const usuario = {
+    ...formulario.value,
+    rol: this.rol  // 👈 ahora solo el ID, no un objeto
+  };
 
-  guardar = (formulario: any) => {
-    const usuario = {
-      ...formulario.value,
-      rol: { id: this.rol }
-    };
-
-    this.usuariosServicio.postUsuario(usuario).subscribe(
-      () => {
-        console.log('Usuario guardado correctamente');
-        window.location.reload();
-      },
-      err => console.error('Error al guardar usuario', err)
-    );
-  }
-
-
+  this.usuariosServicio.postUsuario(usuario).subscribe(
+    () => {
+      console.log('Usuario guardado correctamente');
+      window.location.reload();
+    },
+    err => console.error('Error al guardar usuario', err)
+  );
+}
 }
