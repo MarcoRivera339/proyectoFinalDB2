@@ -1,8 +1,7 @@
 export interface Cliente {
+    id:string;
     cedula: string;
     nombre: string;
-    apellido: string;
-    edad: number;
     direccion: string;
-    imagen: string;
+    telefono: string;
 }

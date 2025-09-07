@@ -1,71 +1,41 @@
 import { Component } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
-
 import { CartService } from '../../services/cart.service';
-
 import { FacturasService } from '../../services/factura.service';
-
 import { FormsModule } from '@angular/forms';
-
 import { HttpClient } from '@angular/common/http';
-
 import { ActivatedRoute, Router } from '@angular/router';
-
 import { UsuariosService } from '../../services/usuarios.service';
-
 import { AuthService } from '../../services/auth.service';
-
 import { CartItem } from '../../interfaces/cart-item';
  
 @Component({
-
   selector: 'app-factura-previa',
-
   standalone: true,
-
   imports: [CommonModule, FormsModule],
-
   templateUrl: './factura-previa.component.html',
-
   styleUrls: ['./factura-previa.component.css']
-
 })
 
 export class FacturaPreviaComponent {
 
   constructor(
-
     private http: HttpClient,
-
     private servicioUsuario: UsuariosService,
-
     private servicioFactura: FacturasService,
-
     private router: Router,
-
     private ruta: ActivatedRoute,
-
     private auth: AuthService,
-
-    private cart: CartService
-
-  ) {}
+    private cart: CartService) {}
  
   usuarios: any[] = [];
 
   nombreUsuario: string = '';
-
   emailUsuario: string | null = null;
- 
   numeroFactura: string = '';
- 
   items: CartItem[] = [];
-
   subtotal = 0;
-
   iva = 0;
-
   total = 0;
 
   readonly tasaIVA = 0.15;
@@ -99,13 +69,10 @@ export class FacturaPreviaComponent {
     });
  
     // número de factura
-
     this.cargarNumeroFactura();
  
     // carrito
-
     this.cargarCarrito();
-
   }
  
   private async cargarNumeroFactura() {

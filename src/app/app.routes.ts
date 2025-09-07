@@ -6,9 +6,10 @@ import { ContactoComponent } from './pages/contacto/contacto.component';
 import { FormProductosComponent } from './components/form-productos/form-productos.component';
 import { EditarProductoComponent } from './components/editar-producto/editar-producto.component';
 import { FormUserComponent } from './components/form-user/form-user.component';
-import { FacturaPreviaComponent } from './components/factura-previa/factura-previa.component';
-import { ListaUsuariosComponent } from './components/lista-usuarios/lista-usuarios.component';
 import { UsuariosComponent } from './pages/usuarios/usuarios.component';
+import { ClientesComponent } from './pages/clientes/clientes.component';
+import { EditarUsuarioComponent } from './components/editar-usuario/editar-usuario.component';
+import { FacturasComponent } from './pages/facturas/facturas.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -16,10 +17,12 @@ export const routes: Routes = [
   { path: 'nosotros', component: NosotrosComponent },
   { path: 'contacto', component: ContactoComponent },
   { path: 'usuarios', component: UsuariosComponent },
-  { path: 'factura', component: FacturaPreviaComponent },
+  { path: 'clientes', component: ClientesComponent },
+  { path: 'facturas', component: FacturasComponent },
   { path: 'crear-producto', component: FormProductosComponent },
   { path: 'crear-usuario', component: FormUserComponent},
   { path: 'editarProducto/:id', component: EditarProductoComponent },
+  { path: 'editarCliente/:id', component: EditarUsuarioComponent },
 
   { path: '**', redirectTo: '' }
 ];

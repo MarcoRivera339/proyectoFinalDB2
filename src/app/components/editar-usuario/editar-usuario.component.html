@@ -1,0 +1,30 @@
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">Editar Cliente</h2>
+    <form (ngSubmit)="editarCliente(formulario)" #formulario="ngForm" class="space-y-4">
+        <div>
+            <label class="block text-sm mb-1">Cedula</label>
+            <input [(ngModel)]="cliente.cedula" name="cedula" class="w-full border rounded-lg p-3" required />
+        </div>
+
+        <div>
+            <label class="block text-sm mb-1">Nombre</label>
+            <input [(ngModel)]="cliente.nombre" name="nombre" class="w-full border rounded-lg p-3" required />
+        </div>
+
+        <div>
+            <label class="block text-sm mb-1">Direccion</label>
+            <textarea [(ngModel)]="cliente.direccion" name="direccion"
+                class="w-full border rounded-lg p-3"></textarea>
+        </div>
+
+        <div>
+            <label class="block text-sm mb-1">Telefono</label>
+            <input [(ngModel)]="cliente.telefono" name="telefono" type="text"
+                class="w-full border rounded-lg p-3" required />
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg">
+            Guardar cambios
+        </button>
+    </form>
+</div>

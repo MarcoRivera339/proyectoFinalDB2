@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UsuariosService } from '../../services/usuarios.service';
-import { RolService } from '../../services/rol.service';
+import { Cliente } from '../../interfaces/cliente';
+import { ClientesService } from '../../services/clientes.service';
 
 @Component({
   selector: 'app-form-user',
@@ -13,45 +13,19 @@ import { RolService } from '../../services/rol.service';
 })
 export class FormUserComponent {
 
-  private usuariosServicio = inject(UsuariosService);
-  private rolServicio = inject(RolService);
+  constructor(private clientesServicio: ClientesService) { }
 
-  roles: any[] = [];
-
-  cedula: string = '';
-  nombre: string = '';
-  apellido: string = '';
-  direccion: string = '';
-  telefono: string = '';
-  email: string = '';
-  password: string = '';
-  rol: string = '';
-
-  ngOnInit() {
-    this.rolServicio.getRoles().subscribe(data => {
-      console.log('Roles recibidos:', data);
-      this.roles = data.map((r: any) => ({
-        id: r.id,
-        nombre: r.nombre
-      }));
-    });
-  }
-
+  cliente: Cliente = {
+    id: '',
+    cedula: '',
+    nombre: '',
+    direccion: '',
+    telefono: ''
+  };
 
   guardar = (formulario: any) => {
-    const usuario = {
-      ...formulario.value,
-      rol: { id: this.rol }
-    };
-
-    this.usuariosServicio.postUsuario(usuario).subscribe(
-      () => {
-        console.log('Usuario guardado correctamente');
-        window.location.reload();
-      },
-      err => console.error('Error al guardar usuario', err)
-    );
+    this.clientesServicio.postCliente(formulario.value).subscribe(() => {
+      window.location.reload();
+    })
   }
-
-
 }
