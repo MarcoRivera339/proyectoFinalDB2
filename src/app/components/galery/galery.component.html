@@ -1,25 +1,37 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
 
-  @for (producto of productosFiltrados ; track producto.id) {
-<div class="product-card">
-<!-- Imagen uniforme -->
-<img [src]="producto.imagen" alt="Imagen del producto">
- 
+  @for (producto of productos ; track producto.nombre) {
+  <div class="product-card">
+
+    <img [src]="producto.imagen" alt="Imagen del producto">
+
     <!-- Información del producto -->
-<div class="p-4">
-<h3>{{ producto.nombre }}</h3>
-<div class="product-info"><strong>Código:</strong> {{ producto.id }}</div>
-<div class="product-info"><strong>Precio:</strong> <span class="text-green-600 font-bold">${{ producto.precio }}</span></div>
-<div class="product-info"><strong>Stock:</strong> {{ producto.stock }}</div>
-<!-- Botón -->
-<button type="button" class="product-button" (click)="comprar(producto)">
-
+    <div class="p-4">
+      <h3>{{ producto.nombre }}</h3>
+      <div class="product-info"><strong>Código:</strong> {{ producto.nombre }}</div>
+      <div class="product-info"><strong>Precio:</strong> <span class="text-green-600 font-bold">${{ producto.precio
+          }}</span></div>
+      <div class="product-info"><strong>Stock:</strong> {{ producto.stock }}</div>
+      <!-- Botón Comprar -->
+      <button type="button"
+        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
         Comprar
-</button>
-</div>
-</div>
+      </button>
 
+      <!-- Botón Editar -->
+      <button type="button"
+        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out"
+        [routerLink]="['/editarProducto',producto.id]">
+        Editar
+      </button>
+
+      <!-- Botón Eliminar -->
+      <button type="button"
+        class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out"
+        (click)="eliminarProducto(producto.id)">
+        Eliminar
+      </button>
+    </div>
+  </div>
   }
 </div>
-
- 
