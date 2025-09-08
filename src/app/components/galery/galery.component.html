@@ -14,7 +14,8 @@
       <div class="product-info"><strong>Stock:</strong> {{ producto.stock }}</div>
       <!-- Botón Comprar -->
       <button type="button"
-        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
+        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out"
+        (click)="agregarProductoFactura(producto.id)">
         Comprar
       </button>
 

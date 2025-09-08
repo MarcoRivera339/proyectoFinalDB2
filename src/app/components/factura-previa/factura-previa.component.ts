@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart.service';
-import { FacturasService } from '../../services/factura.service';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -22,7 +21,6 @@ export class FacturaPreviaComponent {
   constructor(
     private http: HttpClient,
     private servicioUsuario: UsuariosService,
-    private servicioFactura: FacturasService,
     private router: Router,
     private ruta: ActivatedRoute,
     private auth: AuthService,
@@ -77,23 +75,6 @@ export class FacturaPreviaComponent {
  
   private async cargarNumeroFactura() {
 
-    try {
-
-      const lista = await this.servicioFactura.getAll();
-
-      const siguiente = (lista?.length ?? 0) + 1;
-
-      this.numeroFactura = this.formatearNumero(siguiente);
-
-    } catch {
-
-      const local = Number(localStorage.getItem('numFactura') || '0') + 1;
-
-      localStorage.setItem('numFactura', String(local));
-
-      this.numeroFactura = this.formatearNumero(local);
-
-    }
 
   }
  
@@ -111,28 +92,6 @@ export class FacturaPreviaComponent {
  
   async guardarFactura() {
 
-    if (this.items.length === 0 || this.guardando) return;
-
-    this.guardando = true;
-
-    try {
-
-      await this.servicioFactura.crear(this.items, this.subtotal, this.iva, this.total);
-
-    } finally {
-
-      // limpiar carrito y recalcular
-
-      this.cart.clear();
-
-      this.cargarCarrito();
-
-      await this.cargarNumeroFactura();
-
-      this.guardando = false;
-
-    }
-
   }
  
   private formatearNumero(n: number): string {
@@ -142,5 +101,3 @@ export class FacturaPreviaComponent {
   }
 
 }
-
- 

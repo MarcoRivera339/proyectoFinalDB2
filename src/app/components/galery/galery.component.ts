@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { HttpClient } from '@angular/common/http';
 import { Producto } from '../../interfaces/producto';
+import { CartItem } from '../../interfaces/cart-item';
 
 @Component({
   selector: 'app-galery',
@@ -22,6 +23,7 @@ export class GaleryComponent {
   constructor(
     private http: HttpClient,
     private servicioProductos: ProductosService,
+    private cart: CartService,
   ) { }
 
   ngOnInit() {
@@ -51,6 +53,23 @@ export class GaleryComponent {
     });
   }
 
+  agregarProductoFactura(id: string): void {
 
+    const producto = this.productos.find(p => p.id === id);
+    if (!producto) {
+      alert('Producto no encontrado');
+      return;
+    }
+
+    const item: CartItem = {
+      id: producto.id,
+      nombre: producto.nombre,
+      precio: producto.precio,
+      cantidad: 1
+    };
+
+    this.cart.add(item);
+    alert(`${producto.nombre} se ha agregado al carrito`);
+  }
 }
 
